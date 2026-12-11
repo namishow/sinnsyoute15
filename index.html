@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：摂関政治</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 45%, #0f766e 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-teal-300 text-teal-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-scroll"></i> 高校日本史探究 プリントNo.15 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>摂関政治 クイズ</span>
+        </h1>
+        <p class="text-indigo-100 text-xs md:text-sm mt-1">安和の変から藤原道長・頼通の摂関全盛期、そして陣定や外戚関係など摂関政治の仕組みまで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-indigo-700 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-landmark"></i><i class="fa-solid fa-coins"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">日本史一問一答クイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                全20問の4択形式問題です。<br>
+                プリントNo.15「安和の変と摂関常置」「氏長者争い（兼通vs兼家・道長vs伊周）」「藤原道長と望月の歌・刀伊の入寇」「藤原頼通と平等院鳳凰堂・前九年合戦」「摂関政治の特徴（外戚・陣定・殿下渡領）」を完全網羅！
+            </p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-4 mb-6 text-left border border-indigo-200">
+                <h3 class="font-bold text-indigo-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-indigo-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 外戚系図のポイント＆摂関政治の仕組み要点まとめカード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-indigo-700 to-teal-600 hover:from-indigo-600 hover:to-teal-500 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-indigo-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-indigo-700 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 20</span>
+                    <span id="combo-badge" class="hidden bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-indigo-700 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-indigo-700 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-indigo-700 tracking-wider uppercase">摂関政治 (No.15)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-indigo-700 mb-4">ランク判定中...</p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-5 mb-5 border border-indigo-200">
+                <div class="text-xs text-indigo-800 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-indigo-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-indigo-800">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-indigo-900">20問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-indigo-700 hover:bg-indigo-600 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-teal-600 hover:bg-teal-500 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント15要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-indigo-100/80 text-xs">
+        高校日本史探究 授業プリントNo.15「摂関政治」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-teal-600"></i> 摂関政治（No.15）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">他氏排斥完了後の摂関常置体制から、道長・頼通の栄華と政治の仕組みまで総復習！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200">
+                    <span class="font-bold text-indigo-900 block mb-1">⚔️ 摂関常置の確立と氏長者争い</span>
+                    <ul class="list-disc list-inside space-y-1 text-indigo-950">
+                        <li><b>安和の変（969年）</b>：関白<b>藤原実頼</b>らが<b>源満仲</b>の密告により、左大臣<b>源高明</b>（醍醐天皇の皇子）を<b>大宰権帥</b>へ左遷。他氏排斥が完了し、以後<b>摂関が常置</b>となる。</li>
+                        <li><b>一族内部の対立</b>：氏長者の地位をめぐり<b>兼通（兄） vs 兼家（弟）</b>、さらにのちに<b>道長（叔父） vs 伊周（甥）</b>の激しい権力闘争が起きた。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-teal-50 rounded-xl border border-teal-200">
+                    <span class="font-bold text-teal-900 block mb-1">🌕 藤原道長と藤原頼通の全盛期</span>
+                    <ul class="list-disc list-inside space-y-1 text-teal-950">
+                        <li><b>藤原道長（御堂関白）</b>：内覧・摂政（1016）・太政大臣（1017）を歴任（正式な関白にはなっていない）。<b>4人の娘（彰子・妍子・威子・嬉子）</b>を入内させ、1018年に<b>威子</b>が後一条天皇の中宮となると、右大臣<b>藤原実資</b>の日記<b>『小右記』</b>に記された<b>「望月の歌」</b>を詠んだ。</li>
+                        <li><b>道長関連の文化・事件</b>：<b>法成寺（御堂）</b>建立、大和国<b>金峰山</b>に経筒を埋納、日記<b>『御堂関白記』</b>（自筆本現存）。1019年には女真族が北九州に襲来した<b>刀伊の入寇</b>を大宰権帥<b>藤原隆家</b>らが撃退。</li>
+                        <li><b>藤原頼通（宇治関白）</b>：摂関在任期間が最長（1017〜1068年・約50年）。<b>末法第一年（1052年）</b>の翌<b>1053年</b>に<b>宇治平等院阿弥陀堂（鳳凰堂）</b>を完成。東北では<b>前九年合戦（1051〜1062年）</b>が勃発。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-900 block mb-1">🏛️ 摂関政治の特徴と経済基盤</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>摂政と関白</b>：<b>摂政</b>＝幼少・女性天皇の政務代行、<b>関白</b>＝成人後の天皇の後見役。地位の最重要条件は<b>天皇の外戚</b>（母方の祖父・伯父など）であること。</li>
+                        <li><b>太政官政治の実態</b>：一族で太政官の要職と官吏任命権（除目）を独占しつつ、国政の重要事項は公卿会議である<b>陣定（じんのさだめ）</b>で審議され、<b>上卿（しょうけい）</b>のもとで<b>宣旨・太政官符</b>により執行された。地方政治は国司に委任。</li>
+                        <li><b>経済基盤</b>：律令官人としての収入（位田・職田・季禄など）に加え、寄進地系荘園の集積による<b>摂関家領</b>（氏長者が代々継承する<b>殿下渡領</b>など）を保有した。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects & BGM System
+        // ==========================================
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type, startTime, duration, volume = 0.2) {
+                if (!this.enabled || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(volume, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            }
+
+            // 正解チャイム
+            playCorrect() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(587.33, 'triangle', now, 0.14, 0.25);        // D5
+                this.playTone(739.99, 'triangle', now + 0.08, 0.14, 0.25); // F#5
+                this.playTone(880.00, 'triangle', now + 0.16, 0.14, 0.25); // A5
+                this.playTone(1174.66, 'sine', now + 0.24, 0.4, 0.28);     // D6
+            }
+
+            // 不正解ブザー音
+            playWrong() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(164.81, 'sawtooth', now, 0.2, 0.2);          // E3
+                this.playTone(130.81, 'sawtooth', now + 0.18, 0.35, 0.22); // C3
+            }
+
+            // テスト完了ファンファーレ
+            playFinish() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                const notes = [587.33, 739.99, 880.00, 1174.66, 880.00, 1174.66];
+                notes.forEach((freq, i) => {
+                    this.playTone(freq, 'triangle', now + i * 0.11, i === notes.length - 1 ? 0.5 : 0.16, 0.22);
+                });
+            }
+        }
+
+        const sound = new SoundManager();
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                icon.className = 'fa-solid fa-volume-high text-indigo-700';
+                sound.init();
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (20 Questions - Sheet No.15)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 安和の変（969年）と摂関常置 (No.15)",
+                question: "969年に起きた「安和の変」に関する説明として、正しいものはどれか？",
+                correctAnswer: "関白藤原実頼らが源満仲の密告を利用して左大臣源高明（醍醐天皇の皇子）を大宰権帥に左遷し、他氏排斥が完了して以後摂関が常置されるようになった。",
+                dummyAnswers: [
+                    "左大臣藤原時平の策略により、右大臣菅原道真が大宰権帥に左遷された事件である。",
+                    "藤原良房が伴善男・紀豊城らを応天門放火の罪で流罪とし、人臣初の摂政に就任した事件である。",
+                    "平将門が常陸国府を襲撃して新皇を称し、藤原純友が瀬戸内海で反乱を起こした事件である。"
+                ],
+                explanation: "969年の安和の変では、藤原北家が清和源氏の武士・源満仲の密告を機に他氏最後の有力者である左大臣源高明を大宰府へ追放しました。これにより他氏排斥が完了し、天皇の幼少・成人を問わず摂関が常置される体制が確立しました。"
+            },
+            {
+                category: "2. 藤原氏内部の氏長者争い (No.15)",
+                question: "他氏排斥が完了したあと、藤原北家内部では「氏長者（うじのちょうじゃ）」や摂関の地位をめぐる激しい権力争いが起きた。その対立の組み合わせとして正しいものはどれか？",
+                correctAnswer: "兼通（兄）と兼家（弟）の兄弟対立、および道長（叔父）と伊周（甥）の叔父・甥対立",
+                dummyAnswers: [
+                    "良房（父）と基経（養子）の対立、および時平（兄）と忠平（弟）の対立",
+                    "道長（父）と頼通（子）の対立、および実頼（兄）と師輔（弟）の対立",
+                    "冬嗣（父）と良房（子）の対立、および不比等（父）と武智麻呂（子）の対立"
+                ],
+                explanation: "摂関常置の時代になると、藤原北家内部で誰が天皇の外戚・氏長者になるかをめぐって骨肉の争いが発生しました。特に「兼通（兄）vs 兼家（弟）」と、兼家の死後に起きた「道長（叔父）vs 伊周（甥・道隆の子）」の対立が重要です。"
+            },
+            {
+                category: "3. 藤原道長の官職と「御堂関白」 (No.15)",
+                question: "摂関政治の全盛期を築き、「御堂関白（みどうかんぱく）」とも呼ばれた藤原道長の経歴に関する説明として、正しいものはどれか？",
+                correctAnswer: "内覧・摂政・太政大臣を歴任したが、正式な「関白」には一度も就任していない。",
+                dummyAnswers: [
+                    "約50年間にわたり関白の地位に就き続け、歴代最長の摂関在任期間を記録した。",
+                    "969年の安和の変を主導し、人臣として史上初めて関白に任命された。",
+                    "宇多天皇に重用されて蔵人頭に就任し、のちに右大臣から太政大臣へと昇進した。"
+                ],
+                explanation: "藤原道長は995年に内覧・右大臣となり、1016年に外孫の後一条天皇が即位すると「摂政」に就任し、翌1017年に長男の頼通へ摂政を譲って「太政大臣」となりました。通称は「御堂関白」ですが、実際には関白には就いていません。"
+            },
+            {
+                category: "4. 藤原道長の娘たちの入内 (No.15)",
+                question: "藤原道長は4人の娘を入内（じゅだい）させて3代の天皇の外戚となった。道長の娘であり、一条天皇の中宮となって紫式部を女房として仕えさせた人物は誰か？",
+                correctAnswer: "彰子（しょうし）",
+                dummyAnswers: [
+                    "威子（いし）",
+                    "定子（ていし）",
+                    "禎子（ていし）内親王"
+                ],
+                explanation: "道長の長女「彰子（しょうし）」は一条天皇の中宮となり、後一条天皇・後朱雀天皇を生みました（紫式部が仕えました）。なお、同じ一条天皇のもう一人の中宮「定子」は道長の兄・道隆の娘（清少納言が仕えた）です。"
+            },
+            {
+                category: "5. 「望月の歌」と『小右記』 (No.15)",
+                question: "1018年、娘の威子が後一条天皇の中宮に立てられた祝宴の席で、藤原道長が「此の世をば 我が世とぞ思ふ 望月の かけたることも 無しと思へば」と詠んだことが記されている日記と、その筆者の組み合わせとして正しいものはどれか？",
+                correctAnswer: "日記：『小右記（しょうゆうき）』 ／ 筆者：藤原実資（ふじわらのさねすけ）",
+                dummyAnswers: [
+                    "日記：『御堂関白記（みどうかんぱくき）』 ／ 筆者：藤原道長（ふじわらのみちなが）",
+                    "日記：『権記（ごんき）』 ／ 筆者：藤原行成（ふじわらのゆきなり）",
+                    "日記：『明月記（めいげつき）』 ／ 筆者：藤原定家（ふじわらのていか）"
+                ],
+                explanation: "有名な「望月の歌」は道長自身の日記『御堂関白記』ではなく、その場に居合わせて道長から返歌を求められた小野宮右大臣「藤原実資（さねすけ）」の日記『小右記』に記録されています。"
+            },
+            {
+                category: "6. 藤原道長の仏教信仰と文化遺産 (No.15)",
+                question: "藤原道長が建てた寺院、および彼が極楽往生と一族の繁栄を願って経筒（きょうづつ）を埋納した霊場の組み合わせとして、正しいものはどれか？",
+                correctAnswer: "建立した寺院：法成寺（ほうじょうじ） ／ 経筒を埋納した山：金峰山（きんぷせん）",
+                dummyAnswers: [
+                    "建立した寺院：宇治平等院 ／ 経筒を埋納した山：比叡山（ひえいざん）",
+                    "建立した寺院：法勝寺（ほっしょうじ） ／ 経筒を埋納した山：高野山（こうやさん）",
+                    "建立した寺院：中尊寺（ちゅうそんじ） ／ 経筒を埋納した山：恐山（おそれざん）"
+                ],
+                explanation: "道長は晩年に出家して京都に豪華な「法成寺（ほうじょうじ）」を建立したため「御堂関白」と呼ばれました。また1007年には大和国の「金峰山（きんぷせん・吉野）」に自ら書写した経典を入れた経筒（国宝）を埋納しています。"
+            },
+            {
+                category: "7. 刀伊の入寇（1019年） (No.15)",
+                question: "1019年、満州方面の女真族（じょしんぞく）の海賊船団が対馬・壱岐・筑前など北九州沿岸を襲撃した「刀伊（とい）の入寇」において、現地の武士団を率いて撃退した大宰権帥（だざいのごんのそち）は誰か？",
+                correctAnswer: "藤原隆家（ふじわらのたかいえ）",
+                dummyAnswers: [
+                    "藤原純友（ふじわらのすみとも）",
+                    "源満仲（みなもとのみつなか）",
+                    "平忠常（たいらのただつね）"
+                ],
+                explanation: "かつて兄の伊周とともに道長と対立して失脚した「藤原隆家」は、眼病治療のため大宰権帥として九州に赴任していた1019年、突如襲来した女真族（刀伊）を九州の武士団（大蔵種材ら）を指揮して見事に撃退しました。"
+            },
+            {
+                category: "8. 藤原頼通の政治と在任期間 (No.15)",
+                question: "藤原道長の長男であり、「宇治関白」と呼ばれた藤原頼通（よりみち）に関する説明として、正しいものはどれか？",
+                correctAnswer: "1017年から1068年まで約50年間にわたり摂政・関白を務め、歴代最長の摂関在任期間を記録した。",
+                dummyAnswers: [
+                    "4人の娘を入内させてすべての娘が皇子を生んだため、外戚の地位を盤石なものにした。",
+                    "1019年に大宰権帥として九州へ赴任し、刀伊の入寇を撃退した。",
+                    "藤原北家以外の皇族出身者として初めて関白に任命された。"
+                ],
+                explanation: "藤原頼通は1017年に父・道長から摂政を譲られてから1068年に関白を辞任するまで50年以上も摂関の座にありましたが、入内させた娘に皇子が生まれなかったため、外戚関係が途絶えて摂関政治衰退の遠因となりました。"
+            },
+            {
+                category: "9. 末法思想と平等院鳳凰堂（1053年） (No.15)",
+                question: "釈迦の入滅から2000年が過ぎ、仏法が衰えて世の中が乱れると考えられた「末法第一年（1052年）」の翌1053年に、藤原頼通が父道長の別荘を改めて建立した建築物は何か？",
+                correctAnswer: "宇治平等院阿弥陀堂（鳳凰堂）",
+                dummyAnswers: [
+                    "法成寺無量寿院",
+                    "法界寺阿弥陀堂",
+                    "中尊寺金色堂"
+                ],
+                explanation: "末法第一年とされる1052年（永承7年）の翌年である1053年（天喜元年）、藤原頼通は京都南郊の宇治にあった父・道長の別荘を寺院に改め、阿弥陀如来像（定朝作）を安置する「平等院阿弥陀堂（鳳凰堂）」を建立しました。"
+            },
+            {
+                category: "10. 頼通期の地方の戦乱：前九年合戦 (No.15)",
+                question: "藤原頼通が関白を務めていた1051〜1062年に東北地方で発生した戦乱は何か？",
+                correctAnswer: "前九年合戦（ぜんくねんかっせん）",
+                dummyAnswers: [
+                    "平将門の乱（てんぎょうのらん）",
+                    "後三年合戦（ごさんねんかっせん）",
+                    "保元の乱（ほうげんのらん）"
+                ],
+                explanation: "頼通の関白時代（1051〜1062年）には、陸奥の豪族安倍氏に対して源頼義・義家父子が戦った「前九年合戦」が発生しました（平忠常の乱は1028〜1031年、後三年合戦は1083〜1087年）。"
+            },
+            {
+                category: "11. 摂政と関白の役割の違い (No.15)",
+                question: "摂関政治における「摂政（せっしょう）」と「関白（かんぱく）」の職掌の違いについて、正しく説明しているものはどれか？",
+                correctAnswer: "摂政は天皇が幼少または女性であるときに天皇に代わって政務を執り行い、関白は天皇が成人した後に政務を補佐・後見する役職である。",
+                dummyAnswers: [
+                    "摂政は軍事・警察権のみを担当し、関白は外交・祭祀のみを担当する役職である。",
+                    "摂政は太政官の最高官である太政大臣の別名であり、関白は蔵人頭の別名である。",
+                    "摂政は地方の国司を監督し、関白は京中の治安維持を担当する令外官である。"
+                ],
+                explanation: "摂政は「幼少の天皇（または女性天皇）の政務を代行する職（天皇に代わって万機を摂行する）」、関白は「成人後の天皇を補佐・後見する職（すべての政務をまず関白に報告してあずかり申す）」という違いがあります。"
+            },
+            {
+                category: "12. 摂関の地位を支えた最重要条件 (No.15)",
+                question: "藤原北家が摂政・関白の地位を独占し、天皇に対して強い発言権を持つために不可欠であった政治的・血縁的条件は何か？",
+                correctAnswer: "自分の娘を天皇の后（中宮・女御）として入内させ、生まれた皇子が即位することで天皇の「外戚（がいせき：母方の祖父・伯父など）」となること。",
+                dummyAnswers: [
+                    "武士団を組織して全国に守護・地頭を配置し、軍事力で朝廷を威圧すること。",
+                    "明経道・紀伝道の試験に合格し、大学寮の文章博士に就任すること。",
+                    "宋との日宋貿易を独占し、大量の宋銭を朝廷へ献上すること。"
+                ],
+                explanation: "当時の天皇は幼少期から母方の実家（藤原氏の邸宅＝里内裏）で育てられることが多かったため、天皇の「外戚（母方の祖父や伯父）」になることが摂関政治の最大の権力基盤でした。"
+            },
+            {
+                category: "13. 摂関政治期の国政運営：陣定（じんのさだめ） (No.15)",
+                question: "摂関政治の時代においても、摂政や関白が独裁的にすべてを決めたわけではなく、伝統的な太政官政治の仕組みが機能していた。国政の重要事項を審議するために公卿（くぎょう）たちが開いた会議を何というか？",
+                correctAnswer: "陣定（じんのさだめ）",
+                dummyAnswers: [
+                    "評定（ひょうじょう）",
+                    "御前会議（ごぜんかいぎ）",
+                    "院評定（いんひょうじょう）"
+                ],
+                explanation: "摂関政治期には、内裏の近衛の陣座（じんざ）で大臣・納言・参議などの公卿が集まって国政の重要事項（地方からの申請や外交・儀式など）を審議する「陣定（じんのさだめ）」が行われ、その結論を天皇・摂関に奏上して決定しました。"
+            },
+            {
+                category: "14. 上卿・宣旨・太政官符による政務執行 (No.15)",
+                question: "摂関政治期の太政官政治において、陣定などの審議を主宰・担当した大臣や納言などの責任者を何と呼ぶか？",
+                correctAnswer: "上卿（しょうけい）",
+                dummyAnswers: [
+                    "目代（もくだい）",
+                    "検非違使別当（けびいしべっとう）",
+                    "執権（しっけん）"
+                ],
+                explanation: "太政官の政務や陣定の議事を主宰する担当公卿（大臣・大納言・中納言など）を「上卿（しょうけい）」といい、決定された政務は「宣旨（せんじ）」や「太政官符（だじょうかんぷ）」の形式で諸国へ伝達されました。"
+            },
+            {
+                category: "15. 摂関家による官吏任命権の掌握 (No.15)",
+                question: "藤原北家が他の貴族を圧倒し、多くの貴族や受領たちを自らの家司（けいし）や従者として従えることができた制度的要因として、最も適切なものはどれか？",
+                correctAnswer: "一族で太政官の要職（大臣・納言など）を独占し、官吏の任命権（除目：じもく）を事実上掌握していたため。",
+                dummyAnswers: [
+                    "全国の荘園の年貢をすべて徴収して、すべての貴族に給料を直接支給していたため。",
+                    "律令制度を完全に廃止して、科挙（官吏登用試験）の採点権を独占していたため。",
+                    "比叡山延暦寺の僧兵を私兵として常時京都に駐留させていたため。"
+                ],
+                explanation: "藤原北家は摂関および太政官の要職を独占することで、毎年春・秋に行われる官吏任命の儀式「除目（じもく）」の実権を握りました。そのため、受領などの官職を得たい貴族たちは競って摂関家へ財物を献上し奉仕しました。"
+            },
+            {
+                category: "16. 摂関政治期の地方政治 (No.15)",
+                question: "摂関政治の時代における中央政府と地方政治の関係について、正しく説明しているものはどれか？",
+                correctAnswer: "地方の行政や徴税の実務は受領などの国司に委任されており、朝廷は国司から一定額の官物・調庸が納入されれば細部には干渉しなかった。",
+                dummyAnswers: [
+                    "摂政・関白が自ら毎年全国すべての国衙を巡回して、農民一人ひとりに口分田を班給していた。",
+                    "国司制度は完全に廃止され、すべての地方政治は荘園領主の武士によって行われていた。",
+                    "大宰府が廃止され、九州の外交・防衛はすべて摂関家の私兵が直接担当していた。"
+                ],
+                explanation: "摂関政治期の地方支配は「国司委任（受領請負制）」が基本であり、中央の太政官は国司に地方支配を任せる代わりに、規定の税収（官物など）の納入を義務づけていました。"
+            },
+            {
+                category: "17. 摂関家の経済基盤と殿下渡領 (No.15)",
+                question: "摂関家の莫大な経済基盤には、律令官人としての収入（位田・職田・季禄など）のほかに、全国から集積された「摂関家領（荘園）」があった。このうち、藤原氏の「氏長者（うじのちょうじゃ）」の地位とともに代々受け継がれる特別な所領群を何というか？",
+                correctAnswer: "殿下渡領（でんかのわたりりょう）",
+                dummyAnswers: [
+                    "八条院領（はちじょういんりょう）",
+                    "長講堂領（ちょうこうどうりょう）",
+                    "関東御領（かんとうごりょう）"
+                ],
+                explanation: "摂関家領のうち、個人の遺産として分割相続されるのではなく、藤原氏の「氏長者（摂政・関白）」の地位に付属して代々継承される不分割の重要所領を「殿下渡領（でんかのわたりりょう）」と呼びます（ちなみに八条院領・長講堂領は皇室領、関東御領は鎌倉幕府の所領）。"
+            },
+            {
+                category: "18. 藤原氏の栄華と天皇家の外戚系図 (No.15)",
+                question: "プリントNo.15の系図において、藤原道長の娘たち（彰子・妍子・威子・嬉子）と天皇家の関係に関する説明として、誤っているものはどれか？",
+                correctAnswer: "後三条天皇は藤原道長の娘を母として生まれたため、道長の孫にあたる。",
+                dummyAnswers: [
+                    "後一条天皇と後朱雀天皇は、ともに道長の長女・彰子から生まれた道長の孫である。",
+                    "後冷泉天皇は、道長の娘・嬉子（きし）から生まれた道長の孫である。",
+                    "1068年に即位した後三条天皇は、三条天皇の皇女・禎子（ていし）内親王を母としており、約170年ぶりに藤原氏を外戚としない天皇となった。"
+                ],
+                explanation: "後一条・後朱雀・後冷泉の3代の天皇はいずれも道長の娘を母とする外孫でしたが、1068年に即位した「後三条天皇」は母が禎子内親王（三条天皇の皇女）であり、藤原氏を外戚としない天皇でした。これが摂関政治衰退の決定打となりました。"
+            },
+            {
+                category: "19. 摂関政治期の政治用語チェック (No.15)",
+                question: "藤原道長が995年に任じられた職であり、天皇に奏上する文書や天皇が下す文書を事前にすべて内覧（閲覧）できる権限を持つ役職（地位）を何というか？",
+                correctAnswer: "内覧（ないらん）",
+                dummyAnswers: [
+                    "蔵人頭（くろうどのとう）",
+                    "院司（いんし）",
+                    "執奏（しっそう）"
+                ],
+                explanation: "「内覧（ないらん）」は、天皇の目を通す前後にすべての公文書を閲覧できる権限で、事実上関白と同じ権能を持ちます。道長は関白にならずに内覧・左大臣として政権を握り続けました。"
+            },
+            {
+                category: "20. 摂関政治の総合問題 (No.15)",
+                question: "プリントNo.15「摂関政治」のまとめとして、次の記述のうち正しいものはどれか？",
+                correctAnswer: "969年の安和の変で他氏排斥を完了した藤原北家は、天皇の外戚となることで摂関を常置し、太政官の要職と官吏任命権を握りつつ陣定を通じた貴族政治の全盛期を築いた。",
+                dummyAnswers: [
+                    "藤原道長は宇治平等院鳳凰堂を建立し、前九年合戦を自ら指揮して東北地方を平定した。",
+                    "藤原頼通は『小右記』を著して「望月の歌」を詠み、刀伊の入寇を撃退した。",
+                    "摂政は成人後の天皇を補佐する職であり、関白は幼少の天皇に代わって政務を行う職である。"
+                ],
+                explanation: "安和の変（969）→摂関常置→道長・頼通の全盛期→外戚関係・陣定・太政官の要職独占・殿下渡領という摂関政治の全体像を完璧に押さえましたね！"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation card & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Render option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-xl border border-gray-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 font-bold text-xs md:text-sm text-gray-700 transition-all flex items-center justify-between shadow-sm group';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-indigo-700 group-hover:text-white text-gray-500 font-bold text-xs flex items-center justify-center transition-colors shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <span>${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-indigo-700 transition-colors ml-2"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-indigo-50', 'hover:border-indigo-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-rose-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 5; // 100 / 20 = 5 points per question
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-rose-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-rose-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `20問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：摂関政治＆藤原氏栄華マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！安和の変から道長・頼通の時代、さらに陣定・上卿・外戚・殿下渡領まで完璧にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-indigo-100 text-indigo-700 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！道長・頼通の事績や摂関政治の仕組みがしっかり身についています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-teal-100 text-teal-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント15要点まとめ」ボタンから、陣定・上卿・殿下渡領や道長・頼通の年号を確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'プリントNo.15をもう一度チェック！「安和の変」「藤原道長（望月の歌・刀伊の入寇）」「藤原頼通（平等院鳳凰堂）」「外戚・陣定・殿下渡領」を押さえて再挑戦しよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
